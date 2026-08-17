@@ -61,7 +61,9 @@ func (f *Formula) Len() int { return len(f.counts) }
 // coefficient to check its own answer, and none of that may reach the formula: the
 // formula is what the chemist wrote.
 func (f *Formula) Elements() []Count {
-	return f.counts
+	out := make([]Count, len(f.counts))
+	copy(out, f.counts)
+	return out
 }
 
 // Sorted lists them in symbol order, in the caller's own copy.
